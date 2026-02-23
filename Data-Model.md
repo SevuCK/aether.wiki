@@ -14,5 +14,6 @@
   * status
   * sender
   * chat (that the message belongs to)
+  * read (Added from Chris, to signal the user if a message is new)
 
 TODO: Create ER diagram and DB schema.
