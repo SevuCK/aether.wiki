@@ -1,20 +1,23 @@
 ## Chats
 
-- GET chats/{id} --> returns list of messages associated with chat
-- DELETE chats/{id} --> clear Message History
+### All Chats
 - GET allChats/ --> returns List Chat Objects, each with most recent message
-- GET chats/{id}/export --> export specific chat
+
+### One Chat
+- GET chat {chat_id} --> returns list of messages associated with chat
+- DELETE chat {chat_id} --> clear Message History
+- GET chat/export {chat_id}--> export specific chat
 
 ## Contacts 
 
-- POST contacts/{contact_json_body} --> create new contact
-- DELETE contacts/{id} --> delete Contact along with associated chat
-- POST contacts/{id}/alias/{alias_string} --> set alias
+- POST contacts {contact_json_body} --> create new contact
+- DELETE contacts {contact_id} --> delete Contact along with associated chat
+- POST contacts/alias/{alias_string, contact_id} --> set alias to new value after contact is created
 
 ## Messages
 
-- DELETE chats/{c_id}/messages/{m_id} --> delete specific message from chat
-- POST chats/{id}/messages/{message_json_body} --> POST Message to chat (aka send message, this is where the network fun happens)
+- DELETE chats/messages/{c_id, m_id} --> delete specific message from chat
+- POST chats/messages/{message_json_body} --> POST Message to chat (aka send message, this is where the network fun happens)
 
 ## User
 - POST login/
