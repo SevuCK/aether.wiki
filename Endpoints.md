@@ -11,7 +11,8 @@
             "contact_id": 69,
             "last_message": {
                 "content": "Nachricht",
-                "timestamp": "Tue Feb 24 2026 15:36:26 GMT+0100 (Central European Standard Time)"
+                "timestamp": "Tue Feb 24 2026 15:36:26 GMT+0100 (Central European Standard Time)",
+                "status": "INCOMING_UNREAD | ..."
             }
         },
         {}
