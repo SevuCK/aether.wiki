@@ -1,3 +1,4 @@
+# Data Model (Database)
 * local User
   * onion address
   * alias / username
@@ -17,3 +18,5 @@
   * read (Added from Chris, to signal the user if a message is new)
 
 TODO: Create ER diagram and DB schema.
+
+# Data Model (Frontend)
