@@ -92,5 +92,6 @@
 }
 ```
 ## User (tbd wenn Usermanagement klar ist)
-- POST login/
-- POST register/
+- POST user/login/
+- POST user/register/
+- GET user/existing  --> check ob ein Nutzer in der User Tabelle existiert
