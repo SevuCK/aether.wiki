@@ -86,3 +86,52 @@ The following Use Cases describe the core functional workflows of the Aether cli
 ### UC-12: View New Messages Asynchronously
 * **Actors:** Local User
 * **Description:** The Local User opens the GUI after the system has been running in the background (as a daemon). The system aggregates all messages received and locally decrypted via the Tor Hidden Service, visually marks the corresponding chats as "unread," and sorts them chronologically without actively informing the Remote Peer (no automatic "read receipts").
+
+
+## 4. Requirements
+
+The following lists detail the Functional Requirements (FR) and Non-Functional Requirements (NFR) for the Aether system. These requirements are designed to satisfy the project's vision of a metadata-free communication platform.
+
+### 4.1 Functional Requirements (FR)
+
+#### Identity & Contact Management
+* **FR-01: Identity Bootstrapping:** Upon initial launch without an existing profile, the system shall generate a local asymmetric cryptographic key pair (e.g., ED25519) and configure a Tor Hidden Service to establish a V3 Onion address as the user's persistent identifier.
+* **FR-02: Identity Import (Restore):** The system shall allow users to import a previously exported, encrypted backup archive (containing the private key and optional contact list and chat history) by providing the correct decryption password.
+* **FR-03: Out-of-Band Contact Management:** The system shall allow users to manually add, view, and delete contacts by entering their respective Onion addresses. The system shall allow assigning local, human-readable aliases to these addresses. Network-based contact search shall be deliberately blocked.
+
+#### Messaging & Voice Calls
+* **FR-04: Cryptographic Handshake:** Upon establishing a Tor connection to a Remote Peer for a new session, the system shall perform a mutual cryptographic handshake (e.g., Double Ratchet) to negotiate session keys.
+* **FR-05: Text Messaging & Status:** The system shall allow users to compose, send, receive, and decrypt text messages. The GUI shall visually indicate the status of outbound messages (e.g., Queued, Sent, Delivered).
+* **FR-06: Local Message Queuing (Retry Mechanism):** If a Remote Peer is unreachable, the system shall queue outbound messages strictly locally. The system shall automatically attempt to retransmit queued messages once a stable TCP connection over the Tor network is successfully established.
+* **FR-07: Application-Level Delivery ACKs:** The system shall automatically generate and send encrypted delivery acknowledgements (ACKs) when a message is successfully received and decrypted by the Remote Peer.
+* **FR-08: Obfuscated ACK Processing:** To mitigate presence leaks caused by FR-07, the system shall process delivery ACKs in the background and actively inject randomized artificial timing delays before transmission to prevent millisecond-precision timing attacks by malicious peers.
+* **FR-09: Voice Call Management:** The system shall allow users to initiate, accept, reject, and terminate voice calls. It shall provide acoustic and visual signaling for incoming calls and allow users to mute their local microphone during an active call.
+
+#### Application State & Data Management
+* **FR-10: Tor Connection Status Display:** The GUI shall continuously display the current bootstrapping and connection status of the local Tor daemon to inform the user of network readiness.
+* **FR-11: Asynchronous Notifications:** The system shall aggregate messages received while the UI is inactive (daemon mode), visually indicate unread chats in the GUI upon user access, and intentionally suppress automatic read receipts.
+* **FR-12: Targeted Data Deletion:** The system shall permanently delete a selected contact's cryptographic material and locally overwrite the associated chat history upon user request.
+* **FR-13: Encrypted Backup Export:** The system shall allow users to export their private key, contacts, and chat history exclusively as a password-protected, symmetrically encrypted archive (e.g., AES-256-GCM) to the local file system.
+
+---
+
+### 4.2 Non-Functional Requirements (NFR)
+
+#### Security & Privacy Constraints (Privacy by Design)
+* **NFR-01: Strict IP Leak Prevention:** The system architecture must block all direct inbound and outbound network traffic. 100% of communication must be routed exclusively through the local Tor proxy (e.g., SOCKS5).
+* **NFR-02: Tor-Exclusive Audio Routing:** The system must encode and route all audio data over the established TCP Tor circuit, strictly prohibiting any direct UDP connections (e.g., standard WebRTC) to prevent IP leaks.
+* **NFR-03: Zero-Knowledge Architecture:** The system must not require, request, or store any personally identifiable information (PII) such as phone numbers, email addresses, or usernames for registration or operation.
+* **NFR-04: Data-at-Rest Encryption:** All locally persisted sensitive data, including chat databases and private keys, must be stored in a symmetrically encrypted state on the host file system.
+* **NFR-05: Forward Secrecy & Post-Compromise Security:** The implementation of the cryptographic handshake (FR-04) must guarantee Perfect Forward Secrecy (PFS) and Post-Compromise Security (e.g., via key ratcheting).
+
+#### Architectural & Performance Constraints
+* **NFR-06: Pure Decentralization:** The system architecture must not rely on any central servers, intermediate databases, or relay nodes (other than the Tor network itself) for routing, authentication, or data storage.
+* **NFR-07: Background Daemon Architecture:** The core application logic and Tor integration must be capable of running as a background daemon decoupled from the GUI, ensuring the Hidden Service remains active to receive connections while the client application is closed.
+* **NFR-08: Tor Latency Tolerance:** The application layer protocols must implement robust timeout, keep-alive, and retry mechanisms to gracefully handle the high latency (often >1000ms) and temporary connection drops inherent to the Tor network.
+* **NFR-09: High-Efficiency Audio Compression:** The system must utilize a low-bitrate, highly resilient audio codec (e.g., Opus) optimized for the restricted and heavily fluctuating bandwidth of Tor circuits.
+
+#### Usability, Verifiability & Quality
+* **NFR-10: Transparent Tor Integration:** The system must handle Tor circuit building and Hidden Service configuration automatically, abstracting infrastructure complexity from the end user to prevent OpSec misconfigurations.
+* **NFR-11: Accessibility:** The Graphical User Interface must comply with standard accessibility guidelines (e.g., WCAG), ensuring screen reader compatibility and high-contrast modes.
+* **NFR-12: Usability & Ergonomics:** The application must ensure a high degree of user-friendliness (UX) and software ergonomics despite the complex underlying security architecture.
+* **NFR-13: Verifiability (Open Source):** The entire codebase must be open-source and cleanly structured to facilitate independent security and cryptographic audits.
