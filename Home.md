@@ -9,10 +9,10 @@ This Wiki serves as the central hub for our project management, requirements ana
 ## Wiki Navigation (Management & Design)
 Explore the foundational concepts and planning artifacts of Aether:
 
-*  **[Vision & Scope](../Vision)**: Detailed elevator pitch, problem statement, and system boundaries.
-*  **[Requirements & Use Cases](../Requirements-&-Use-Cases)**: Threat-modeled personas, use cases, FRs, and NFRs.
-*  **[UX & Accessibility](../UX-&-Accessibility)**: UI mockups, visual styleguide, and accessibility considerations.
-*  **[Project Management](../Project-Management)**: AUP methodology, milestone planning, and TCO cost calculations.
+*  **[Vision & Scope](./Vision)**: Detailed elevator pitch, problem statement, and system boundaries.
+*  **[Requirements & Use Cases](./Requirements-&-Use-Cases)**: Threat-modeled personas, use cases, FRs, and NFRs.
+*  **[UX & Accessibility](./UX-&-Accessibility)**: UI mockups, visual styleguide, and accessibility considerations.
+*  **[Project Management](./Project-Management)**: AUP methodology, milestone planning, and TCO cost calculations.
 
 ##  Technical Documentation (Repository)
 For deep technical insights, code quality guidelines, and security practices, please refer to the documentation located directly within our repository's `/doc` folder:
