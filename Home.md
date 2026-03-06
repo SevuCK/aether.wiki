@@ -17,10 +17,10 @@ Explore the foundational concepts and planning artifacts of Aether:
 ##  Technical Documentation (Repository)
 For deep technical insights, code quality guidelines, and security practices, please refer to the documentation located directly within our repository's `/doc` folder:
 
-*  **[Architecture](../../tree/main/doc/ARCHITECTURE.md)**: Component diagrams, database schema, design patterns, and IPC security.
-*  **[Testing & QA](../../tree/main/doc/TESTING.md)**: Quality assurance strategy, unit/integration testing, and critical security test cases.
-*  **[Operations & Deployment](../../tree/main/doc/OPERATIONS.md)**: CI/CD pipeline, cryptographic signing, and End-of-Life strategy.
-*  **[Contributing](../../tree/main/doc/CONTRIBUTING.md)**: Clean Code conventions, branching strategies, and commit rules.
+*  **[Architecture](../tree/main/doc/ARCHITECTURE.md)**: Component diagrams, database schema, design patterns, and IPC security.
+*  **[Testing & QA](../tree/main/doc/TESTING.md)**: Quality assurance strategy, unit/integration testing, and critical security test cases.
+*  **[Operations & Deployment](../tree/main/doc/OPERATIONS.md)**: CI/CD pipeline, cryptographic signing, and End-of-Life strategy.
+*  **[Contributing](../tree/main/doc/CONTRIBUTING.md)**: Clean Code conventions, branching strategies, and commit rules.
 
 ---
 *To get started with setting up and running Aether locally, please head over to our main **[README.md](../../tree/main/README.md)**.*
