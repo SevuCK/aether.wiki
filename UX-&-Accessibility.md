@@ -1,4 +1,3 @@
-# UX & Accessibility
 
 This section outlines the strategic decisions regarding software ergonomics, user experience (UX), and accessibility (A11y) implemented in the Aether frontend. The goal was to create a secure, desktop-native chat application that is intuitive, efficient, and inclusive for all users.
 
