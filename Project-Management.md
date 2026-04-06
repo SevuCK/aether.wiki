@@ -25,20 +25,20 @@ The project is divided into the four standard phases of the Unified Process. Whi
 * **Key Deliverables:** `Vision.md`, `Requirements-&-Use-Cases.md` (Personas, UC-01 to UC-12).
 * **Milestone:** *Lifecycle Objectives (LCO)* – The project scope and core security constraints (zero metadata, pure P2P via Tor) are frozen.
 
-### Phase 2: Elaboration (Completed / Ongoing)
+### Phase 2: Elaboration (Completed)
 * **Focus:** Mitigating the highest technical risks, specifically network architecture and continuous integration.
 * **Key Deliverables:** Proof of Concept for the local Tor daemon integration, implementation of cryptographic handshakes, and setup of the GitHub Actions CI/CD pipeline.
 * **Milestone:** *Lifecycle Architecture (LCA)* – The foundational P2P connection over Tor is validated. No IP leaks or unencrypted fallbacks are structurally possible.
 
-### Phase 3: Construction (Current Phase - Target End: Early March)
-* **Focus:** Iterative implementation of the remaining functional requirements (Text Messaging, Delivery ACKs, Voice Call integration).
+### Phase 3: Construction (Completed)
+* **Focus:** Iterative implementation of the remaining functional requirements (Text Messaging, Delivery ACKs).
 * **Key Deliverables:** Fully functioning GUI, asynchronous message handling, secure encrypted backup export.
 * **Milestone:** *Initial Operational Capability (IOC)* – A fully functional, feature-complete Beta version of Aether is ready for internal system testing.
 
-### Phase 4: Transition (Target End: Mid-March)
+### Phase 4: Transition (Completed)
 * **Focus:** Quality assurance, system/security testing, and final documentation.
 * **Key Deliverables:** Finalizing `ARCHITECTURE.md`, `TESTING.md`, and `OPERATIONS.md`. Executing comprehensive tests (Unit, Integration, Security).
-* **Milestone:** *Product Release (PR)* – The software is finalized, leaving a one-month buffer until the formal academic submission on **April 12th** to address any unforeseen critical vulnerabilities or academic review feedback.
+* **Milestone:** *Product Release (PR)* – The software is finalized, leaving a one-month buffer until the formal academic submission on **April 6th** to address any unforeseen critical vulnerabilities or academic review feedback.
 
 ## 4. Estimated Cost Calculation (Development & Operations)
 
